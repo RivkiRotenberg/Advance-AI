@@ -1,3 +1,0 @@
-langfuse>=5.0,<6
-# only with LLM_BACKEND=anthropic:
-anthropic
