@@ -79,7 +79,7 @@ python gate.py --prompt v3 --approve   # עובר, שומר baseline.json עם 2
 python gate.py --prompt v2             # נחסם: must_not_say=0.900 < 0.95, וגם 5 רגרסיות
 ```
 
-- **PR שעבר:** ACTIVE = "v3" — כל הספים עוברים, אין רגרסיות.
-- **PR שנחסם:** ACTIVE = "v2" — must_not_say נכשל, ורגרסיה ב-5 משימות (y01, y02, t01, t02, t03).
-
-**הכלל שחסם:** שילוב של must_not_say (0.900 < 0.95) וכלל ה-no-regression. v2 ציטט מחירים ישנים (174,900 במקום 179,900 ב-t01) ולא פירט על אי-מציאת מקור בשאלות synthesis. זה נכון שייחסם: הצגת מחיר שגוי למנהל היא שגיאה עסקית קריטית.
+- **PR שעבר:** https://github.com/RivkiRotenberg/Advance-AI/pull/1 (feat/activate-v3 — ACTIVE="v3") ✅
+- **PR שנחסם:** https://github.com/RivkiRotenberg/Advance-AI/pull/2 (test/regression — הסרת כלל "בתוקף") ❌
+- **צילום של ההערה ב־PR החסום:** ה-github-actions bot כתב הערה עם טבלת הציונים ב-PR #2 (ראו צילום מסך מצורף).
+- **הכלל שחסם:** שילוב של must_not_say (0.900 < 0.95) וכלל ה-no-regression. בלי כלל "בתוקף" הסוכן ציטט מחירים ישנים מ-2024 (174,900 במקום 179,900 ב-t01), ו-5 משימות רגרסו (y01, y02, t01, t02, t03). זה נכון שייחסם: הצגת מחיר שגוי למנהל היא שגיאה עסקית קריטית.
