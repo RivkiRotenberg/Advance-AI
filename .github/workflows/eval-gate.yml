@@ -22,23 +22,31 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: lesson-04-research-evals/lesson-04-research-evals
     env:
       LLM_BACKEND: sim
+      LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+      LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+      LANGFUSE_BASE_URL: https://cloud.langfuse.com
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - uses: langfuse/experiment-action@0a6ce59e6ebb0c21ec4d35c372b819ce8f65eaea # v1.0.13
+      - name: Install dependencies
+        run: pip install -r lesson-04-research-evals/lesson-04-research-evals/requirements.txt
+      - name: Run quality gate
+        run: python lesson-04-research-evals/lesson-04-research-evals/gate.py
+      - name: Post PR comment on failure
+        if: failure()
+        uses: actions/github-script@v7
         with:
-          langfuse_public_key: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
-          langfuse_secret_key: ${{ secrets.LANGFUSE_SECRET_KEY }}
-          langfuse_base_url: https://cloud.langfuse.com
-          experiment_path: lesson-04-research-evals/lesson-04-research-evals/gate.py
-          dataset_name: research/ofek-regression
-          should_skip_sdk_installation: "true"
-          github_token: ${{ github.token }}
+          script: |
+            const fs = require('fs');
+            const path = 'lesson-04-research-evals/lesson-04-research-evals/runs/gate-summary.md';
+            const body = fs.existsSync(path) ? fs.readFileSync(path, 'utf8') : 'Gate failed. No summary available.';
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: body
+            });
