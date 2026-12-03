@@ -91,13 +91,13 @@ https://cloud.langfuse.com/project/cmx4hxgjs02h5ad0eotnus1iz/experiments/results
 - `python gate.py --prompt v3 --approve` → **עבר**. נשמר `baseline.json`: 25 מתוך 30 משימות עברו.
 - `python gate.py --prompt v2` → **נחסם** על 4 כללים: must_not_say 0.867 < 0.95, coverage 0.820 < 0.85, vital_covered 0.722 < 0.80, ו־**baseline**: 7 משימות שעברו ב־v3 נכשלות ב־v2 (y01, y02, t01, t02, t03, m02, m06).
 
-- **PR שעבר:** https://github.com/tamarmargi/Advance-AI/pull/1 – מעביר את `ACTIVE` ל־v3. השער עבר: כל המדדים מעל הסף, ואין רגרסיה מול ה־baseline.
-- **PR שנחסם:** https://github.com/tamarmargi/Advance-AI/pull/2 – מוחק מ־v3 את הכלל "אם לא מצאת מקור לחלק מהשאלה, כתבי במפורש מה לא מצאת. אל תנחשי." (נפתח מול `gate/activate-v3`, כדי שה־diff יכיל רק את המחיקה.)
+- **PR שעבר:** https://github.com/RivkiRotenberg/Advance-AI/pull/3 – מעביר את `ACTIVE` ל־v3. השער עבר: כל המדדים מעל הסף, ואין רגרסיה מול ה־baseline.
+- **PR שנכשל:** https://github.com/RivkiRotenberg/Advance-AI/pull/4 – מסיר מ־v3 את הכלל "אם לא מצאת מקור לחלק מהשאלה, כתבי במפורש מה לא מצאת. אל תנחשי." ה־Action נכשל על חמשת הכללים שמפורטים למטה.
 - **צילום של ההערה ב־PR החסום:**
 
-  ![הערת השער ב־PR החסום](blocked-pr.png)
+  ![הערת השער ב־PR החסום](blocked-pr-rivki.png)
 
-**איזה כלל חסם, ולמה זה נכון שהוא חסם?**
+**אילו כללים נכשלו, ולמה הכישלון מוצדק?**
 
 ה־PR נחסם על חמישה כללים:
 
